@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>solar powered smart desalination Dashboard</title>
+  <meta name="description" content="Read-only monitoring dashboard for the  solar powered smart desalination prototype.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Chart.js 4.5.0 from jsDelivr, pinned and integrity-checked. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"
+          integrity="sha384-XcdcwHqIPULERb2yDEM4R0XaQKU3YnDsrTmjACBZyfdVVqjh6xQ4/DCMd7XLcA6Y"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    // If js/app.js cannot start at all, explain the usual causes after a few seconds.
+    setTimeout(function () {
+      if (!window.__aquaBooted) document.getElementById("boot-slow").hidden = false;
+    }, 4000);
+  </script>
+</head>
+<body>
+  <!-- Shown until js/app.js starts. -->
+  <div id="boot-fallback" class="boot">
+    <p class="boot-title">Solar Powered Smart Desalination Dashboard is starting…</p>
+    <div id="boot-slow" class="panel" hidden>
+      <p><strong>The dashboard script did not start.</strong></p>
+      <ul>
+        <li>Start it with <code>start-dashboard.bat</code> and open <code>http://localhost:8080</code>.
+            Double-clicking <code>index.html</code> does not work, because browsers block JavaScript modules on <code>file://</code>.</li>
+        <li>If you just edited a file in <code>js/</code>, check for a missing comma, quote or bracket.
+            Press <kbd>F12</kbd> → Console to see the exact error.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================== Setup required ============================== -->
+  <main id="screen-setup" class="screen-center" hidden>
+    <div class="panel panel-wide">
+      <div class="brand brand-center">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <div><p class="brand-name">DASHBOARD</p><p class="brand-sub">Solar Powered Smart Desalination System</p></div>
+      </div>
+      <h1 id="setup-title">Setup required</h1>
+      <p>The dashboard needs the Firebase Web App settings before it can sign in.</p>
+      <ul id="setup-errors" class="msg-list msg-error" hidden></ul>
+      <ul id="setup-warnings" class="msg-list msg-warn" hidden></ul>
+      <h2 class="h3">How to fix it</h2>
+      <ol class="steps">
+        <li>Open the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> → project <strong>solar-power-desalination</strong>.</li>
+        <li>Click the gear icon → <strong>Project settings</strong> → <strong>General</strong>.</li>
+        <li>Under <strong>Your apps</strong>, select the Web app <strong>AQUA-AI-Dashboard</strong>.</li>
+        <li>Under <strong>SDK setup and configuration</strong>, choose <strong>Config</strong>.</li>
+        <li>Copy each value into <code>js/firebase-config.js</code> (in this dashboard folder), save, and reload this page.</li>
+      </ol>
+      <p class="muted small">Never put passwords, tokens or service-account keys in any dashboard file. See README.md for details.</p>
+      <div class="local-only" data-local-only hidden>
+        <p class="small">Only want to check the layout? Preview the dashboard with clearly labelled <strong>RAW DATA</strong> data (works only on this computer, nothing is sent to Firebase).</p>
+        <button class="btn btn-sim" type="button" data-open-demo>Raw data</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================== Login ============================== -->
+  <main id="screen-login" class="screen-center" hidden>
+    <div class="panel">
+      <div class="brand brand-center">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <div><p class="brand-name">DASHBOARD</p><p class="brand-sub">Solar Powered Smart Desalination System</p></div>
+      </div>
+      <h1 class="h2">Sign in</h1>
+      <p id="login-config-warning" class="msg-inline msg-warn" hidden></p>
+      <form id="login-form" class="form" novalidate>
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" inputmode="email" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <label class="check"><input id="login-show-password" type="checkbox"> Show password</label>
+        <button id="login-submit" class="btn btn-primary" type="submit">Sign in</button>
+        <p id="login-error" class="msg-inline msg-error" role="alert" hidden></p>
+      </form>
+      <p class="muted small">Accounts are created by the project admin in Firebase Console → Authentication → Users. There is no public sign-up.</p>
+      <div class="local-only" data-local-only hidden>
+        <button class="btn btn-sim btn-small" type="button" data-open-demo>Preview with  data</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================== Dashboard ============================== -->
+  <div id="screen-dashboard" hidden>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <div><p class="brand-name">DASHBOARD</p><p class="brand-sub">Solar Powered Smart Desalination System</p></div>
+        </div>
+        <div class="topbar-user">
+          <span id="user-label" class="user-label"></span>
+          <button id="signout-btn" class="btn btn-quiet btn-small" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="demo-banner" class="demo-banner" role="status" hidden>
+      <div class="container demo-inner">
+        <p><strong>RAW DATA:LIVE SENSOR READINGS.</strong> Local UI test only;</p>
+        <label class="demo-select">Scenario <select id="demo-scenario"></select></label>
+      </div>
+    </div>
+
+    <main class="container dash">
+      <section class="overview" aria-live="polite">
+        <div>
+          <p class="eyebrow">Device <code id="device-id"></code></p>
+          <div class="overview-row">
+            <span id="overall-pill" class="pill" data-state="loading">Loading…</span>
+            <span class="overview-time">Last device update: <strong id="last-update">—</strong></span>
+          </div>
+        </div>
+        <p class="readonly-note">Read-only view · no pump or relay controls</p>
+      </section>
+
+      <div id="callout" class="callout" role="status" hidden>
+        <strong id="callout-title"></strong>
+        <span id="callout-text"></span>
+      </div>
+
+      <section aria-labelledby="readings-heading">
+        <h2 id="readings-heading" class="section-title">Water quality</h2>
+        <div class="grid grid-4">
+          <article class="card metric" data-metric="tds_ppm" data-state="loading">
+            <header class="card-head"><h3>TDS</h3><span class="sim-badge">RAW DATA</span></header>
+            <p class="card-sub">Total dissolved solids</p>
+            <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
+            <p class="card-note"></p>
+            <p class="chip" hidden></p>
+          </article>
+          <article class="card metric" data-metric="ph" data-state="loading">
+            <header class="card-head"><h3>pH</h3><span class="sim-badge">RAW DATA</span></header>
+            <p class="card-sub">Acidity / alkalinity</p>
+            <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
+            <p class="card-note"></p>
+            <p class="chip" hidden></p>
+          </article>
+          <article class="card metric" data-metric="turbidity_ntu" data-state="loading">
+            <header class="card-head"><h3>Turbidity</h3><span class="sim-badge">RAW DATA</span></header>
+            <p class="card-sub">Cloudiness of the water</p>
+            <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
+            <p class="card-note"></p>
+            <p class="chip" hidden></p>
+          </article>
+          <article class="card metric" data-metric="flow_rate" data-state="loading">
+            <header class="card-head"><h3>Flow rate</h3><span class="sim-badge">RAW DATA</span></header>
+            <p class="card-sub">Unit as sent by the device</p>
+            <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
+            <p class="card-note"></p>
+            <p class="chip" hidden></p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="system-heading">
+        <h2 id="system-heading" class="section-title">System status</h2>
+        <div class="grid grid-4">
+          <article id="sys-pump" class="card sys" data-state="loading">
+            <header class="card-head"><h3>Pump</h3><span class="sim-badge">RAW DATA</span></header>
+            <p class="card-value">…</p>
+            <p class="card-note"></p>
+          </article>
+          <article id="sys-wifi" class="card sys" data-state="loading">
+            <header class="card-head"><h3>Device Wi-Fi</h3><span class="sim-badge">RAW DATA</span></header>
+            <p class="card-value">…</p>
+            <p class="card-note"></p>
+          </article>
+          <article id="sys-device-link" class="card sys" data-state="loading">
+            <header class="card-head"><h3>Device → Firebase</h3><span class="sim-badge">RAW DATA</span></header>
+            <p class="card-value">…</p>
+            <p class="card-note"></p>
+          </article>
+          <article id="sys-dashboard-link" class="card sys" data-state="loading">
+            <header class="card-head"><h3>Dashboard ↔ Firebase</h3></header>
+            <p class="card-value">…</p>
+            <p class="card-note"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="history-heading">
+        <header class="chart-head">
+          <div>
+            <h2 id="history-heading" class="h3">Sensor history <span class="sim-badge">RAW DATA</span></h2>
+            <p class="muted small">From <code data-device-path></code><code>/history</code></p>
+          </div>
+          <div class="tabs" role="group" aria-label="Choose the reading to plot">
+            <button type="button" class="tab" data-chart-metric="tds_ppm" aria-selected="true">TDS</button>
+            <button type="button" class="tab" data-chart-metric="ph" aria-selected="false">pH</button>
+            <button type="button" class="tab" data-chart-metric="turbidity_ntu" aria-selected="false">Turbidity</button>
+            <button type="button" class="tab" data-chart-metric="flow_rate" aria-selected="false">Flow</button>
+          </div>
+        </header>
+        <div id="chart-wrap" class="chart-wrap" hidden>
+          <canvas id="history-canvas" role="img" aria-label="Sensor history graph"></canvas>
+        </div>
+        <p id="chart-empty" class="empty-state">Loading history…</p>
+        <p id="chart-meta" class="muted small"></p>
+      </section>
+
+      <div class="grid grid-2">
+        <section class="card" aria-labelledby="info-heading">
+          <h2 id="info-heading" class="h3">Device info <span class="sim-badge">RAW DATA</span></h2>
+          <p id="info-note" class="muted small" hidden></p>
+          <dl class="kv">
+            <dt>Name</dt><dd id="info-name">—</dd>
+            <dt>Location</dt><dd id="info-location">—</dd>
+            <dt>Firmware</dt><dd id="info-firmware">—</dd>
+            <dt>Hardware</dt><dd id="info-hardware">—</dd>
+            <dt>Database path</dt><dd><code data-device-path></code></dd>
+          </dl>
+        </section>
+        <section class="card" aria-labelledby="account-heading">
+          <h2 id="account-heading" class="h3">Account &amp; access</h2>
+          <dl class="kv">
+            <dt>Signed in as</dt><dd id="account-email">—</dd>
+            <dt>User UID</dt><dd><code id="account-uid" class="break">—</code></dd>
+          </dl>
+          <button id="copy-uid" class="btn btn-quiet btn-small" type="button" hidden>Copy UID</button>
+          <p class="muted small">The UID is not a password. You need it to fill in <code>docs/database.rules.proposed.json</code> (README → Step 5).</p>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="diag-heading">
+        <header class="chart-head">
+          <div>
+            <h2 id="diag-heading" class="h3">Diagnostics</h2>
+            <p id="diag-summary" class="muted small"></p>
+          </div>
+          <button id="copy-diagnostics" class="btn btn-quiet btn-small" type="button">Copy report</button>
+        </header>
+        <ul id="diag-list" class="diag-list"></ul>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>AQUA-AI dashboard · read-only monitoring view. AI-based analysis is <strong>not implemented</strong> in the current prototype.</p>
+      <p id="reference-source"></p>
+    </footer>
+  </div>
+
+  <!-- Logo: sun over a water drop. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 48 48">
+      <circle cx="34" cy="13" r="6" fill="var(--sun)"/>
+      <g stroke="var(--sun)" stroke-width="2" stroke-linecap="round">
+        <path d="M34 2.5v3M34 20.5v3M23.5 13h3M41.5 13h3M26.6 5.6l2.1 2.1M39.3 18.3l2.1 2.1M41.4 5.6l-2.1 2.1"/>
+      </g>
+      <path d="M20 9c6 8.5 11 14.6 11 21.5a11 11 0 0 1-22 0C9 23.6 14 17.5 20 9z" fill="var(--brand)"/>
+      <path d="M15 31.5a5.5 5.5 0 0 0 5 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".85"/>
+    </symbol>
+  </svg>
+</body>
+</html>

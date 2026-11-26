@@ -1,0 +1,50 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "devices": {
+      "test-device": {
+        ".read": "auth != null && auth.uid === 'WIdBDsf17tOofexQZypLIXEymde2'",
+        "info": {
+          ".write": "auth != null && auth.uid === 'REPLACE_WITH_ESP32_DEVICE_UID'",
+          "$field": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          }
+        },
+        "status": {
+          ".write": "auth != null && auth.uid === 'Ez1QuZ1uFpS4FZ1ZSSVrmTzvMsw1'",
+          ".validate": "newData.hasChildren(['last_seen'])",
+          "wifi_connected": { ".validate": "newData.isBoolean()" },
+          "wifi_rssi": { ".validate": "newData.isNumber()" },
+          "pump_on": { ".validate": "newData.isBoolean()" },
+          "last_seen": { ".validate": "newData.isNumber() && newData.val() > 1577836800000 && newData.val() <= now + 300000" },
+          "uptime_s": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "$other": { ".validate": false }
+        },
+        "current": {
+          ".write": "auth != null && auth.uid === 'REPLACE_WITH_ESP32_DEVICE_UID'",
+          ".validate": "newData.hasChildren(['ts'])",
+          "tds_ppm": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "ph": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14" },
+          "turbidity_ntu": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "flow_rate": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "flow_unit": { ".validate": "newData.isString() && newData.val().length <= 16" },
+          "ts": { ".validate": "newData.isNumber() && newData.val() > 1577836800000 && newData.val() <= now + 300000" }
+        },
+        "history": {
+          ".indexOn": ["ts"],
+          "$entryId": {
+            ".write": "auth != null && auth.uid === 'REPLACE_WITH_ESP32_DEVICE_UID' && !data.exists()",
+            ".validate": "newData.hasChildren(['ts'])",
+            "tds_ppm": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "ph": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14" },
+            "turbidity_ntu": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "flow_rate": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "flow_unit": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "ts": { ".validate": "newData.isNumber() && newData.val() > 1577836800000 && newData.val() <= now + 300000" }
+          }
+        }
+      }
+    }
+  }
+}
