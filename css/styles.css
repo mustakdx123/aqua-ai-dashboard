@@ -242,9 +242,13 @@ h1 { font-size: 1.6rem; line-height: 1.25; }
 .chip[data-level="warn"] { background: var(--warn-soft); color: var(--warn); }
 .chip[data-level="bad"] { background: var(--bad-soft); color: var(--bad); }
 
-/* "SAMPLE DATA" badges are only visible in SAMPLE DATA mode. */
+/* The demo tag is only visible in demo mode. */
 .sim-badge { display: none; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sim); background: var(--sim-soft); border: 1px solid currentColor; border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
 .is-demo .sim-badge { display: inline-block; }
+.is-demo #user-label { color: var(--muted); background: none; border: 0; padding: 0; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.8rem; }
+.is-demo #sys-dashboard-link,
+.is-demo [aria-labelledby="info-heading"],
+.is-demo [aria-labelledby="diag-heading"] { display: none; }
 
 /* ---------- history chart ---------- */
 .chart-card { gap: 12px; }
@@ -254,7 +258,6 @@ h1 { font-size: 1.6rem; line-height: 1.25; }
 .tab[aria-selected="true"] { background: var(--surface); color: var(--brand-strong); box-shadow: var(--shadow); }
 .chart-wrap { position: relative; height: 300px; min-width: 0; }
 .chart-wrap canvas { max-width: 100%; }
-.is-demo .chart-wrap::after { content: "SAMPLE DATA"; position: absolute; top: 8px; right: 12px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; color: var(--sim); opacity: 0.8; pointer-events: none; }
 .empty-state { text-align: center; color: var(--muted); padding: 40px 12px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface-2); }
 
 /* ---------- key/value lists ---------- */

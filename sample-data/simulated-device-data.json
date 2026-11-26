@@ -6,10 +6,10 @@
       "label": "Online: plausible readings + history",
       "device": {
         "info": {
-          "name": "AQUA-AI prototype (SAMPLE DATA)",
-          "location": "Sample lab bench",
+          "name": "AQUA-AI prototype (demo)",
+          "location": "Demo lab bench",
           "firmware_version": "sim-0.0.0",
-          "hardware": "ESP32 (SAMPLE DATA)"
+          "hardware": "ESP32 (demo)"
         },
         "status": {
           "wifi_connected": true,
@@ -338,10 +338,10 @@
       "label": "Offline: last update 25 minutes ago",
       "device": {
         "info": {
-          "name": "AQUA-AI prototype (SAMPLE DATA)",
-          "location": "SAMPLE DATA lab bench",
+          "name": "AQUA-AI prototype (demo)",
+          "location": "Demo lab bench",
           "firmware_version": "sim-0.0.0",
-          "hardware": "ESP32 (SAMPLE DATA)"
+          "hardware": "ESP32 (demo)"
         },
         "status": {
           "wifi_connected": true,
@@ -674,7 +674,7 @@
       "label": "Bad data: wrong field names, impossible pH, clock not set",
       "device": {
         "info": {
-          "name": "AQUA-AI prototype (SAMPLE DATA)",
+          "name": "AQUA-AI prototype (demo)",
           "fw": "sim-0.0.0"
         },
         "status": {

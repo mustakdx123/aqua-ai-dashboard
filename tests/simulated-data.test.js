@@ -32,9 +32,9 @@ test("sample file cannot be imported into Firebase as-is ($ keys are not allowed
   assert.match(JSON.stringify(file.scenarios.online.device), /"\$relativeSeconds"/);
 });
 
-test("RAW DATA device names say SAMPLE DATA", () => {
-  assert.match(file.scenarios.online.device.info.name, /SAMPLE DATA/);
-  assert.match(file.scenarios.offline.device.info.name, /SAMPLE DATA/);
+test("RAW DATA device names say demo", () => {
+  assert.match(file.scenarios.online.device.info.name, /demo/i);
+  assert.match(file.scenarios.offline.device.info.name, /demo/i);
 });
 
 test("materialize replaces relative times and leaves everything else alone", () => {
