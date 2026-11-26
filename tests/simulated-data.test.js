@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { assertRawData, createDemoSource, DEMO_PATHS, isLocalHost, materialize } from "../js/demo-data.js";
+import { assertRawData, createDemoSource, DEMO_PATHS, materialize } from "../js/demo-data.js";
 import { computeDeviceState, normalizeHistory, parseCurrent, parseStatus } from "../js/data-model.js";
 
 const file = JSON.parse(readFileSync(new URL("../sample-data/simulated-device-data.json", import.meta.url), "utf8"));
@@ -87,12 +87,4 @@ test("demo source delivers data and RAW DATA permission errors through the same 
   const current = await new Promise((resolve, reject) => online.subscribe("current", resolve, reject));
   assert.equal(current.ts, NOW - 4000);
   assert.throws(() => createDemoSource(file, "nope"), /Unknown/);
-});
-
-test("RAW DATA mode is limited to this computer", () => {
-  assert.equal(isLocalHost("localhost"), true);
-  assert.equal(isLocalHost("127.0.0.1"), true);
-  assert.equal(isLocalHost("[::1]"), true);
-  assert.equal(isLocalHost("solar-power-desalination.web.app"), false);
-  assert.equal(isLocalHost("192.168.1.20"), false);
 });

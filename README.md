@@ -53,7 +53,7 @@ aqua-ai-dashboard/
 │   ├── config-check.js         ← checks firebase-config.js / settings.js
 │   ├── errors.js               ← plain-language error messages
 │   ├── history-chart.js        ← history graph (Chart.js)
-│   └── demo-data.js            ← Raw data  (localhost only)
+│   └── demo-data.js            ← sample data preview
 ├── sample-data/
 │   └── RAW DATA-device-data.json   ← RAW DATA readings for UI testing only
 ├── docs/
@@ -252,7 +252,7 @@ On the setup or login screen, click **Raw data**, or open
 
 * Every reading carries a purple **RAW DATA** label, and a banner says the
   data is not real.
-* It works **only on localhost** (this computer). On any other address the button is hidden.
+* It also works on the deployed site, so anyone with the link can preview it.
 * It never loads Firebase and never sends anything anywhere.
 * Values come from `sample-data/RAW DATA-device-data.json`. They are invented
   for layout testing and must never be uploaded to Firebase or used as results.
@@ -318,7 +318,7 @@ py -3 serve.py --lan
 
 Windows asks to allow Python through the firewall: allow **Private networks**
 only. On the phone open `http://<PC IPv4 address>:8080` (find the address with
-`ipconfig`). RAW DATA mode is not available there (not localhost). If sign-in
+`ipconfig`). If sign-in
 complains about the domain, add that IP in Authentication → Settings →
 Authorized domains. For a permanent phone-friendly address, Firebase Hosting
 can be set up later.
@@ -333,4 +333,4 @@ can be set up later.
 * Device data is shown with `textContent`, never as HTML, so it can't inject scripts.
 * Chart.js is pinned to 4.5.0 with an integrity hash. The Firebase SDK is pinned to 12.4.0.
 * The proposed rules give per-UID, least-privilege access and are **not** published.
-* RAW DATA is clearly marked, local-only, and cannot be imported into Firebase as-is.
+* RAW DATA is clearly marked and cannot be imported into Firebase as-is.

@@ -26,7 +26,7 @@ import {
   readingFreshness,
 } from "./data-model.js";
 import { describeAuthError, describeDbError, describeModuleLoadError } from "./errors.js";
-import { createDemoSource, isLocalHost, loadSampleFile } from "./demo-data.js";
+import { createDemoSource, loadSampleFile } from "./demo-data.js";
 import { chartLibraryAvailable, createHistoryChart } from "./history-chart.js";
 
 const FIREBASE_SDK_VERSION = "12.4.0";
@@ -70,9 +70,6 @@ async function boot() {
   $("boot-fallback").hidden = true;
   wireEvents();
 
-  const local = isLocalHost(location.hostname);
-  for (const el of document.querySelectorAll("[data-local-only]")) el.hidden = !local;
-
   let settings;
   try {
     ({ settings } = await import("./settings.js"));
@@ -97,7 +94,7 @@ async function boot() {
   }
 
   const demo = new URLSearchParams(location.search).get("demo");
-  if (demo !== null && local) return startDemo(demo);
+  if (demo !== null) return startDemo(demo);
 
   if (!app.configCheck.ok) {
     return showSetup("Setup required", app.configCheck.errors, app.configCheck.warnings);

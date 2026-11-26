@@ -1,16 +1,11 @@
-// AQUA-AI — RAW DATA data source for local UI testing only.
+// AQUA-AI — RAW DATA data source for previewing the UI without hardware.
 //
 // Loads sample-data/simulated-device-data.json and feeds it to the dashboard
 // through the same interface as the real database. It never loads the
-// Firebase SDK and never sends anything anywhere. app.js only offers this
-// mode when the page is opened from localhost.
+// Firebase SDK and never sends anything anywhere.
 
 export const SAMPLE_DATA_URL = "sample-data/simulated-device-data.json";
 export const DEMO_PATHS = ["info", "status", "current", "history"];
-
-export function isLocalHost(hostname) {
-  return ["localhost", "127.0.0.1", "[::1]", "::1"].includes(hostname) || hostname.endsWith(".localhost");
-}
 
 /**
  * Replaces every {"$relativeSeconds": n} in the sample file with the Unix
