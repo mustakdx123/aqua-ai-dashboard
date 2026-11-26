@@ -38,7 +38,7 @@ export async function loadSampleFile(fetchImpl = fetch) {
 /** Same interface as the Firebase source in app.js, backed by one scenario. */
 export function createDemoSource(file, scenarioId, nowMs = Date.now()) {
   const scenario = file.scenarios[scenarioId];
-  if (!scenario) throw new Error(`Unknown RAW DATA scenario "${scenarioId}".`);
+  if (!scenario) throw new Error(`Unknown SAMPLE DATA scenario "${scenarioId}".`);
   const device = materialize(scenario.device ?? {}, nowMs);
   const denied = new Set(scenario.deniedPaths ?? []);
 
@@ -52,7 +52,7 @@ export function createDemoSource(file, scenarioId, nowMs = Date.now()) {
     subscribe(path, onData, onError) {
       return later(() => {
         if (denied.has(path)) {
-          onError({ code: "PERMISSION_DENIED", message: `permission_denied at /${path} (RAW DATA)` });
+          onError({ code: "PERMISSION_DENIED", message: `permission_denied at /${path} (SAMPLE DATA)` });
         } else {
           onData(device[path] ?? null);
         }

@@ -251,7 +251,7 @@ async function onLoginSubmit(event) {
   }
 }
 
-// ---------------------------------------------------------------- RAW DATA mode
+// ---------------------------------------------------------------- SAMPLE DATA mode
 
 async function startDemo(requested) {
   app.mode = "demo";
@@ -259,14 +259,14 @@ async function startDemo(requested) {
   try {
     app.sampleFile = await loadSampleFile();
   } catch (err) {
-    return showSetup("RAW DATA could not be loaded", [err.message]);
+    return showSetup("SAMPLE DATA could not be loaded", [err.message]);
   }
   const ids = Object.keys(app.sampleFile.scenarios);
   $("demo-scenario").replaceChildren(...ids.map((id) => new Option(app.sampleFile.scenarios[id].label || id, id)));
   $("demo-banner").hidden = false;
-  $("user-label").textContent = "RAW DATA (not signed in)";
-  $("signout-btn").textContent = "Exit RAW DATA mode";
-  $("account-email").textContent = "Not signed in (RAW DATA mode)";
+  $("user-label").textContent = "SAMPLE DATA (not signed in)";
+  $("signout-btn").textContent = "Exit SAMPLE DATA mode";
+  $("account-email").textContent = "Not signed in (SAMPLE DATA mode)";
   $("account-uid").textContent = "—";
   showScreen("dashboard");
   switchScenario(ids.includes(requested) ? requested : ids[0]);
@@ -408,7 +408,7 @@ function lastUpdateText(overall, d) {
 
 function calloutView(overall, d) {
   const where = `/${devicePath()}`;
-  const rawDataSuffix = app.mode === "demo" ? " (RAW DATA scenario)" : "";
+  const rawDataSuffix = app.mode === "demo" ? " (SAMPLE DATA scenario)" : "";
   switch (overall.state) {
     case "denied":
       return {
@@ -563,7 +563,7 @@ function deviceLinkView(d) {
 }
 
 function dashboardLinkView() {
-  if (app.mode === "demo") return { state: "empty", value: "Not used", note: "RAW DATA mode: Firebase is not contacted" };
+  if (app.mode === "demo") return { state: "empty", value: "Not used", note: "SAMPLE DATA mode: Firebase is not contacted" };
   if (app.dashboardConnected === true) return { state: "on", value: "Connected", note: "Realtime connection to Firebase is open" };
   if (!navigator.onLine) return { state: "off", value: "Offline", note: "This computer has no network connection" };
   if (app.dashboardConnected === false) return { state: "off", value: "Not connected", note: "Trying to reach Firebase…" };
@@ -654,7 +654,7 @@ function diagnosticsRows(d) {
   const base = `/${devicePath()}`;
 
   if (app.mode === "demo") {
-    add("warn", "Data source", `RAW DATA sample data, scenario "${app.scenarioId}". Nothing is read from or sent to Firebase.`);
+    add("warn", "Data source", `SAMPLE DATA sample data, scenario "${app.scenarioId}". Nothing is read from or sent to Firebase.`);
   }
 
   const cc = app.configCheck;
@@ -783,7 +783,7 @@ function diagnosticsReport() {
   const header = [
     "AQUA-AI dashboard diagnostics",
     `Generated: ${new Date().toISOString()}`,
-    `Mode: ${app.mode === "demo" ? `RAW DATA (${app.scenarioId})` : "Firebase"}`,
+    `Mode: ${app.mode === "demo" ? `SAMPLE DATA (${app.scenarioId})` : "Firebase"}`,
     `Device path: /${devicePath()}`,
     `Page: ${location.origin}${location.pathname}`,
     "",

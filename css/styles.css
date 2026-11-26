@@ -242,7 +242,7 @@ h1 { font-size: 1.6rem; line-height: 1.25; }
 .chip[data-level="warn"] { background: var(--warn-soft); color: var(--warn); }
 .chip[data-level="bad"] { background: var(--bad-soft); color: var(--bad); }
 
-/* "RAW DATA" badges are only visible in RAW DATA mode. */
+/* "SAMPLE DATA" badges are only visible in SAMPLE DATA mode. */
 .sim-badge { display: none; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sim); background: var(--sim-soft); border: 1px solid currentColor; border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
 .is-demo .sim-badge { display: inline-block; }
 
@@ -254,7 +254,7 @@ h1 { font-size: 1.6rem; line-height: 1.25; }
 .tab[aria-selected="true"] { background: var(--surface); color: var(--brand-strong); box-shadow: var(--shadow); }
 .chart-wrap { position: relative; height: 300px; min-width: 0; }
 .chart-wrap canvas { max-width: 100%; }
-.is-demo .chart-wrap::after { content: "RAW DATA"; position: absolute; top: 8px; right: 12px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; color: var(--sim); opacity: 0.8; pointer-events: none; }
+.is-demo .chart-wrap::after { content: "SAMPLE DATA"; position: absolute; top: 8px; right: 12px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; color: var(--sim); opacity: 0.8; pointer-events: none; }
 .empty-state { text-align: center; color: var(--muted); padding: 40px 12px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface-2); }
 
 /* ---------- key/value lists ---------- */

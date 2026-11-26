@@ -19,7 +19,7 @@ function stateOf(scenarioId) {
 
 test("sample file is explicitly marked as RAW DATA", () => {
   assert.equal(file["RAW DATA"], true);
-  assert.match(file._warning, /RAW DATA/);
+  assert.match(file._warning, /SAMPLE DATA/);
   assert.match(file._warning, /NOT live sensor readings/);
   for (const [id, scenario] of Object.entries(file.scenarios)) {
     assert.ok(scenario.label, `scenario ${id} needs a label`);
@@ -32,9 +32,9 @@ test("sample file cannot be imported into Firebase as-is ($ keys are not allowed
   assert.match(JSON.stringify(file.scenarios.online.device), /"\$relativeSeconds"/);
 });
 
-test("RAW DATA device names say RAW DATA", () => {
-  assert.match(file.scenarios.online.device.info.name, /RAW DATA/);
-  assert.match(file.scenarios.offline.device.info.name, /RAW DATA/);
+test("RAW DATA device names say SAMPLE DATA", () => {
+  assert.match(file.scenarios.online.device.info.name, /SAMPLE DATA/);
+  assert.match(file.scenarios.offline.device.info.name, /SAMPLE DATA/);
 });
 
 test("materialize replaces relative times and leaves everything else alone", () => {

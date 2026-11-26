@@ -56,8 +56,8 @@
       </ol>
       <p class="muted small">Never put passwords, tokens or service-account keys in any dashboard file. See README.md for details.</p>
       <div class="local-only">
-        <p class="small">Only want to check the layout? Preview the dashboard with clearly labelled <strong>RAW DATA</strong> data (nothing is sent to Firebase).</p>
-        <button class="btn btn-sim" type="button" data-open-demo>Raw data</button>
+        <p class="small">Only want to check the layout? Preview the dashboard with clearly labelled <strong>SAMPLE DATA</strong> (nothing is sent to Firebase).</p>
+        <button class="btn btn-sim" type="button" data-open-demo>Preview with sample data</button>
       </div>
     </div>
   </main>
@@ -129,28 +129,28 @@
         <h2 id="readings-heading" class="section-title">Water quality</h2>
         <div class="grid grid-4">
           <article class="card metric" data-metric="tds_ppm" data-state="loading">
-            <header class="card-head"><h3>TDS</h3><span class="sim-badge">RAW DATA</span></header>
+            <header class="card-head"><h3>TDS</h3><span class="sim-badge">SAMPLE DATA</span></header>
             <p class="card-sub">Total dissolved solids</p>
             <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
             <p class="card-note"></p>
             <p class="chip" hidden></p>
           </article>
           <article class="card metric" data-metric="ph" data-state="loading">
-            <header class="card-head"><h3>pH</h3><span class="sim-badge">RAW DATA</span></header>
+            <header class="card-head"><h3>pH</h3><span class="sim-badge">SAMPLE DATA</span></header>
             <p class="card-sub">Acidity / alkalinity</p>
             <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
             <p class="card-note"></p>
             <p class="chip" hidden></p>
           </article>
           <article class="card metric" data-metric="turbidity_ntu" data-state="loading">
-            <header class="card-head"><h3>Turbidity</h3><span class="sim-badge">RAW DATA</span></header>
+            <header class="card-head"><h3>Turbidity</h3><span class="sim-badge">SAMPLE DATA</span></header>
             <p class="card-sub">Cloudiness of the water</p>
             <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
             <p class="card-note"></p>
             <p class="chip" hidden></p>
           </article>
           <article class="card metric" data-metric="flow_rate" data-state="loading">
-            <header class="card-head"><h3>Flow rate</h3><span class="sim-badge">RAW DATA</span></header>
+            <header class="card-head"><h3>Flow rate</h3><span class="sim-badge">SAMPLE DATA</span></header>
             <p class="card-sub">Unit as sent by the device</p>
             <p class="metric-reading"><span class="card-value">…</span> <span class="card-unit"></span></p>
             <p class="card-note"></p>
@@ -163,17 +163,17 @@
         <h2 id="system-heading" class="section-title">System status</h2>
         <div class="grid grid-4">
           <article id="sys-pump" class="card sys" data-state="loading">
-            <header class="card-head"><h3>Pump</h3><span class="sim-badge">RAW DATA</span></header>
+            <header class="card-head"><h3>Pump</h3><span class="sim-badge">SAMPLE DATA</span></header>
             <p class="card-value">…</p>
             <p class="card-note"></p>
           </article>
           <article id="sys-wifi" class="card sys" data-state="loading">
-            <header class="card-head"><h3>Device Wi-Fi</h3><span class="sim-badge">RAW DATA</span></header>
+            <header class="card-head"><h3>Device Wi-Fi</h3><span class="sim-badge">SAMPLE DATA</span></header>
             <p class="card-value">…</p>
             <p class="card-note"></p>
           </article>
           <article id="sys-device-link" class="card sys" data-state="loading">
-            <header class="card-head"><h3>Device → Firebase</h3><span class="sim-badge">RAW DATA</span></header>
+            <header class="card-head"><h3>Device → Firebase</h3><span class="sim-badge">SAMPLE DATA</span></header>
             <p class="card-value">…</p>
             <p class="card-note"></p>
           </article>
@@ -188,7 +188,7 @@
       <section class="card chart-card" aria-labelledby="history-heading">
         <header class="chart-head">
           <div>
-            <h2 id="history-heading" class="h3">Sensor history <span class="sim-badge">RAW DATA</span></h2>
+            <h2 id="history-heading" class="h3">Sensor history <span class="sim-badge">SAMPLE DATA</span></h2>
             <p class="muted small">From <code data-device-path></code><code>/history</code></p>
           </div>
           <div class="tabs" role="group" aria-label="Choose the reading to plot">
@@ -207,7 +207,7 @@
 
       <div class="grid grid-2">
         <section class="card" aria-labelledby="info-heading">
-          <h2 id="info-heading" class="h3">Device info <span class="sim-badge">RAW DATA</span></h2>
+          <h2 id="info-heading" class="h3">Device info <span class="sim-badge">SAMPLE DATA</span></h2>
           <p id="info-note" class="muted small" hidden></p>
           <dl class="kv">
             <dt>Name</dt><dd id="info-name">—</dd>
