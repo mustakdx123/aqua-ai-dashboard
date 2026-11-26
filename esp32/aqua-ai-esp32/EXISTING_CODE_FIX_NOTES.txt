@@ -1,0 +1,16 @@
+AQUA-AI EXISTING ESP32 CODE FIX
+
+Changes made:
+1. Enabled TDS, pH and turbidity sensor flags in config.h, matching the user's confirmation that these three sensors are connected. Flow remains disabled.
+2. Updated readingsJson() in the existing .ino so Firebase /current and /history receive the actual raw ESP32 pin voltage fields:
+   tds_raw_v, ph_raw_v, turbidity_raw_v
+3. Calibrated fields (tds_ppm, ph, turbidity_ntu) are still sent only when the firmware marks them valid.
+4. No fake pH/ppm/NTU values are generated. Raw voltage is not an engineering measurement.
+
+SAFETY BEFORE UPLOADING:
+- Confirm with a multimeter that each ESP32 ADC pin (GPIO34, GPIO35, GPIO32) stays at or below 3.3 V under all conditions. Use a suitable divider/conditioning circuit if needed. If this has not been verified, set the corresponding *_WIRED flag back to false and do not upload yet.
+- Calibration constants remain zero; calibrated pH/TDS/NTU will not appear until properly calibrated.
+- Actual secrets.h was intentionally not included in this ZIP. Keep the original secrets.h in the same Arduino sketch folder; do not share it publicly.
+- Pump/relay control is not implemented. No pump_on status is asserted.
+
+After upload, open Serial Monitor at 115200 baud. Check that Firebase writes to /current succeed, then refresh the dashboard. If the device reports HTTP 401/Permission denied, the Firebase device account/rules still need fixing; this code change cannot bypass Firebase permissions.
